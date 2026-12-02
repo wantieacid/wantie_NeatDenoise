@@ -1,0 +1,36 @@
+Gizmo {
+ inputs 1
+ tile_color 0x32695eff
+ addUserKnob {20 denoise_tab l "降噪输出"}
+ addUserKnob {22 export_movie l "一键降噪输出" T "import wantie_neat\nwantie_neat.export(nuke.thisNode())" +STARTLINE}
+ addUserKnob {22 neat_panel l "调整 Neat 降噪" T "nuke.thisNode().node('ReduceNoise').showControlPanel()" -STARTLINE}
+ addUserKnob {22 sync_read l "同步 Read" T "import wantie_neat\nwantie_neat.refresh(nuke.thisNode())" -STARTLINE}
+ addUserKnob {22 neat_setup l "Neat 版本与路径…" T "import wantie_engine\nwantie_engine.dialog(nuke.thisNode())" +STARTLINE}
+ addUserKnob {1 destination l "输出文件" +DISABLED}
+ addUserKnob {1 settings l "素材规格" +DISABLED}
+ addUserKnob {1 state l "状态" +DISABLED}
+}
+ Input {
+  inputs 0
+  name Source
+  xpos 0
+  ypos 0
+ }
+ NoOp {
+  name ReduceNoise
+  xpos 0
+  ypos 80
+ }
+ set clean [stack 0]
+ Write {
+  name WriteDenoised
+  xpos 160
+  ypos 80
+ }
+ push $clean
+ Output {
+  name Output1
+  xpos 0
+  ypos 160
+ }
+end_group
