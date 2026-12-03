@@ -1,6 +1,14 @@
-# wantie_NeatDenoise
+# wantie_NeatDenoise 一键降噪
 
-在 Nuke 16 的节点图中选中一个视频 Read，按 Tab 搜索 **wantie_NeatDenoise**，按回车。打开新节点面板，点 **一键降噪输出**。也可以从节点菜单的 **wantie → wantie_NeatDenoise** 创建。
+选中视频 Read，点 **一键降噪输出**，插件会把成片写到原片旁的 `Denoised` 文件夹，并自动载入 Nuke。
+
+[下载 wantie_NeatDenoise v1.0.0 安装包（ZIP）](https://github.com/wantieacid/wantie_NeatDenoise/releases/download/v1.0.0/wantie_NeatDenoise-v1.0.0.zip)
+
+实测环境为 Windows、Nuke 16.0v5、Neat Video v4 OpenFX、FFmpeg。
+
+## 使用方法
+
+在节点图中选中视频 Read，按 **Tab** 搜索 **wantie_NeatDenoise**，回车创建节点。也可以从节点菜单的 **wantie → wantie_NeatDenoise** 创建。打开节点面板，点 **一键降噪输出**。
 
 输出完成后，插件会在降噪节点的右下方自动创建并选中成片 Read。它按输出时的时间轴起始帧播放。再次输出同一素材会更新已有的成片 Read。如果 Windows 锁住正在预览的旧文件，会将新文件保存为 `_v002` 等后续版本，并将 Read 切到新文件。
 
@@ -23,7 +31,7 @@
 ## 在另一台 Windows 电脑上安装
 
 1. 安装与 Nuke 兼容的 Neat Video **OpenFX**，并让 FFmpeg 的 `ffmpeg` 和 `ffprobe` 可从 PATH 运行。本插件在 Nuke 16.0v5、Neat Video v4 上完成实机验证。
-2. 从本仓库的 Releases 下载插件 ZIP，解压后把整个 `wantie_NeatDenoise` 文件夹放到用户目录的 `.nuke` 下。
+2. 从本页上方下载插件 ZIP，解压后把整个 `wantie_NeatDenoise` 文件夹放到用户目录的 `.nuke` 下。
 3. 在 `.nuke/init.py` 中加入下面两行。如果文件不存在，可以新建。
 
 ```python
@@ -32,3 +40,19 @@ if nuke.NUKE_VERSION_MAJOR >= 16:
 ```
 
 4. 重启 Nuke，选中 Read，按 Tab 搜索 **wantie_NeatDenoise**。另一台机器的版本和路径可在它自己的设置面板中选择。
+
+## 作者与反馈
+
+作者：wantie（完铁）  
+微信：WanTieAcid  
+邮箱：[2476797695@qq.com](mailto:2476797695@qq.com)
+
+遇到问题时，可以在 [GitHub Issues](https://github.com/wantieacid/wantie_NeatDenoise/issues) 留下 Nuke 版本、操作步骤和报错信息。
+
+## 自愿赞助
+
+如果这个插件帮你省下了时间，欢迎扫码支持后续维护。
+
+| 支付宝收款码 | 微信支付收款码 |
+| --- | --- |
+| <img src="docs/sponsor/alipay.jpg" alt="完铁的支付宝收款码" width="240"> | <img src="docs/sponsor/wechat-pay.jpg" alt="完铁的微信支付收款码" width="240"> |
